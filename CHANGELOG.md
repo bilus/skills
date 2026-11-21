@@ -6,6 +6,12 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ---
 
+## style-clarity-and-grace
+
+### [0.1.0] - 2026-11-21
+
+Initial release. A guide to revising prose for clarity after Williams and Bizup's *Style: Lessons in Clarity and Grace*, 12th edition, in one `SKILL.md` that a person can read and an agent can apply as a revision pass: the ten principles from the book's inside cover, then sections on why writing is unclear, correctness (real, social and invented rules), actions, characters, cohesion and coherence, emphasis, concision, shape, elegance and ethics, each with before and after examples and a check list, and one revision checklist at the end. Built from reading notes on the book. Only the inside cover, the preface and Lessons 1-2 were at hand, so statements with a page reference and the examples marked `[book]` are checked against the text; sections 4-11 follow the notes and general knowledge of the book, and their examples were written for the skill. Ships with a human-facing `README.md`. Not yet tested with a sub-agent on a real draft.
+
 ## slide-walkthrough
 
 ### [0.1.0] - 2026-11-21
