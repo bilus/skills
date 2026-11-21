@@ -6,6 +6,12 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ---
 
+## slide-walkthrough
+
+### [0.1.0] - 2026-11-21
+
+Initial release. A method for walking a reader through a code change, a design or a concept as slides: an overview with the stops in order, then an anchor slide that shows something the reader already knows, then one slide per actor with at most three small blocks, each ending in a line that leads into the next. The agent lists what the reader knows before it writes a slide, and orders the slides by the path of the data instead of the order of the diff. Delivery is one HTML deck with Back and Next where the host renders HTML inline, and one message per slide otherwise. Ships with a checklist, a table of common mistakes, a worked example (`examples/components-step1.md`, with the reader's situation, the list of known things and the reason for each of ten slides), that example's deck as HTML, and a human-facing `README.md`. Written from one walkthrough; not yet tested with a sub-agent on a second subject.
+
 ## staged-delivery
 
 ### [0.2.0] - 2026-11-14

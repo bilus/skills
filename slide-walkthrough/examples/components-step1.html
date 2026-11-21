@@ -1,0 +1,86 @@
+<h2 class="sr-only">Ten slides that walk through how generator2 learned to render a call of a live template inside another live template.</h2>
+<style>
+.pill{font-size:12px;padding:4px 10px;border-radius:var(--radius);border:0.5px solid var(--border);color:var(--text-muted);white-space:nowrap}
+.pill.on{background:var(--bg-accent);color:var(--text-accent);border-color:var(--border-accent)}
+.lab{font-size:12px;color:var(--text-secondary);margin:14px 0 4px}
+.code{font-family:var(--font-mono);font-size:13px;line-height:1.55;background:var(--bg-neutral);border-radius:var(--radius);padding:10px 12px;margin:0;white-space:pre-wrap;word-break:break-word;color:var(--text-primary)}
+.code.new{border:0.5px solid var(--border-accent)}
+</style>
+<div style="padding:0.5rem 0">
+  <div id="pills" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px"></div>
+  <div id="slide" style="min-height:380px">
+    <div id="where" style="font-size:13px;color:var(--text-secondary);font-family:var(--font-mono)"></div>
+    <h2 id="title" style="margin:4px 0 6px"></h2>
+    <p id="lead" style="margin:0;font-size:15px;line-height:1.6;color:var(--text-secondary)"></p>
+    <div id="blocks"></div>
+    <p id="next" style="margin:16px 0 0;font-size:14px;color:var(--text-accent)"></p>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;margin-top:16px">
+    <button id="prev" aria-label="Previous slide"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+    <span id="count" style="font-size:13px;color:var(--text-secondary);min-width:52px;text-align:center"></span>
+    <button id="fwd" aria-label="Next slide">Next <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+  </div>
+</div>
+<script>
+const stops=['Overview','What you know','New input','statics','info','slots','Tree function','Result'];
+const S=[
+{stop:0,where:'the whole change',title:'A slot can now be a call',
+ lead:'Before: every slot of a tree was a value. Now: a slot is a value or a call of another live template.',
+ blocks:[['Four places changed, in this order','emit / statics.go    cuts the markup at the call\ninfo / call.go       knows which calls name a live template\nemit / slots.go      builds the slot\nemit / tree function writes the Go code']],
+ next:'Next: the value slot, as it worked before.'},
+{stop:1,where:'unchanged',title:'A value fills a slot',
+ lead:'You know this path. Nothing in it changed.',
+ blocks:[['Template','<p>{ c.Count }</p>'],['Static parts','"<p>", "</p>"'],['Tree function','tree.Set(0, livegen.Text(c.Count))']],
+ next:'Next: an input that had no path.'},
+{stop:2,where:'the new input',title:'A call inside a live template',
+ lead:'The page calls another live template with a field of its state.',
+ blocks:[['Template','<div id="left">\n  @cellPanel(lv, &b.Left)\n</div>'],['Before','error: a node of the kind\n*parser.TemplElementExpression is not supported yet'],['Wanted','the tree of cellPanel, in that slot','new']],
+ next:'Next: the first place that met this node, the static parts.'},
+{stop:3,where:'emit / statics.go',title:'A call cuts the markup',
+ lead:'nodeStatics treats a call exactly as it treats a value: two empty parts, so the markup splits there.',
+ blocks:[['Template','<div id="left">@cellPanel(lv, &b.Left)</div>'],['Static parts','"<div id=\\"left\\">", "</div>"'],['The change: one more node kind in an existing case','case *parser.StringExpression,\n     *parser.TemplElementExpression:\n\treturn []string{"", ""}, nil','new']],
+ next:'The markup now has a slot. Something must say what fills it. That needs a fact about cellPanel.'},
+{stop:4,where:'info / package.go',title:'info answers for a call',
+ lead:'You know p.Handler: emit hands it an attribute and gets a fact. p.Call is the same question for a call node.',
+ blocks:[['Known','h, ok := p.Handler(attribute)'],['New','c, ok := p.Call(callNode)\nc.Template()   // "cellPanel"','new'],['ok is false for','a call of a plain template\na call that is no plain name, such as @x.y()']],
+ next:'Next: where info gets that fact from.'},
+{stop:4,where:'info / call.go',title:'Collected once, at Load',
+ lead:'collectCalls runs beside collectHandlers. It returns a map from call node to fact.',
+ blocks:[['Load','newPackages(files, index,\n\tcollectHandlers(files, index),\n\tcollectCalls(files, index))','new'],['The rule for one call','1. the text parses as  name(...)\n2. name is a live template of the same directory']],
+ next:'info can now say "this call names cellPanel". emit uses that to build the slot.'},
+{stop:5,where:'emit / slots.go',title:'The slot got a type',
+ lead:'A slot used to be the expression alone. A call needs one more piece: which tree function to call.',
+ blocks:[['Before','collectSlots  ->  []parser.Expression\nslotCode      ->  []string'],['Now','type slot struct {\n\tcode     string // a value, or a call\'s arguments\n\ttreeFunc string // empty for a value\n}\n\ncollectSlots  ->  []slot','new']],
+ next:'Next: how a call node becomes one of these.'},
+{stop:5,where:'emit / slots.go, callSlot',title:'From call node to slot',
+ lead:'callSlot asks info, then splits the call text into the name and the arguments.',
+ blocks:[['In','@cellPanel(lv, &b.Left)'],['Out','slot{\n\ttreeFunc: "cellPanelTree",\n\tcode:     "lv, &b.Left",\n}','new'],['Line directive','stands around the arguments, at their own column in the templ file']],
+ next:'The slots are ready. The tree function emitter reads them.'},
+{stop:6,where:'emit / component_qudy.go',title:'One loop, two branches',
+ lead:'emitTreeFunc walks the slots as before. The value branch is the old line. The call branch is new.',
+ blocks:[['Value, unchanged','//`\ttree#.Set(~i, livegen.Text(~{s.code}))'],['Call','//`\tchild#, err# := ~{s.treeFunc}(~{s.code})\n//`\tif err# != nil {\n//`\t\treturn nil, err#\n//`\t}\n//`\ttree#.Set(~i, child#)','new']],
+ next:'Next: what that writes for the page.'},
+{stop:7,where:'page_live.go',title:'The generated tree function',
+ lead:'The page builds the component\'s tree, passes its error on, and puts the tree into the slot.',
+ blocks:[['Generated','func pageTree(lv bennu.Ctx, b *Board) (*livegen.Tree, error) {\n\ttree_qd1 := livegen.New(pageStatics)\n\tchild_qd2, err_qd3 := cellPanelTree(lv, &b.Left)\n\tif err_qd3 != nil {\n\t\treturn nil, err_qd3\n\t}\n\ttree_qd1.Set(0, child_qd2)\n\treturn tree_qd1, nil\n}','new'],['Still "not supported yet"','a call of a plain template\na call with children']],
+ next:'Not in this step: the Ctx still is plain lv. Step 2 makes it name the field.'}
+];
+let i=0;
+const $=id=>document.getElementById(id);
+function show(){
+  const s=S[i];
+  $('pills').replaceChildren(...stops.map((n,k)=>{const e=document.createElement('span');e.className='pill'+(k===s.stop?' on':'');e.textContent=n;return e;}));
+  $('where').textContent=s.where;
+  $('title').textContent=s.title;
+  $('lead').textContent=s.lead;
+  $('blocks').replaceChildren(...s.blocks.flatMap(b=>{const l=document.createElement('div');l.className='lab';l.textContent=b[0];const c=document.createElement('pre');c.className='code'+(b[2]?' new':'');c.textContent=b[1];return [l,c];}));
+  $('next').textContent=s.next;
+  $('count').textContent=(i+1)+' / '+S.length;
+  $('prev').disabled=i===0;
+  $('fwd').disabled=i===S.length-1;
+}
+$('prev').onclick=()=>{if(i>0){i--;show();}};
+$('fwd').onclick=()=>{if(i<S.length-1){i++;show();}};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('fwd').click();if(e.key==='ArrowLeft')$('prev').click();});
+show();
+</script>
