@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}}</title>
+<style>
+{{.CodeCSS}}
+:root {
+  --bg: #fbfaf8; --panel: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #e6e3de;
+  --code-bg: #f5f3ef; --given: #ffffff; --expect: #f3f8f4; --expect-line: #cfe3d4;
+  --accent: #2f5bd3; --added: #1a7f37; --added-bg: #dafbe1; --changed: #9a6700; --changed-bg: #fff4d6;
+  --removed: #b42318; --empty: #a0a0a6; --head: #f4f2ee;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131416; --panel: #1a1b1e; --ink: #e8e8ea; --muted: #9a9aa2; --line: #2c2d31;
+    --code-bg: #212226; --given: #1a1b1e; --expect: #17211b; --expect-line: #2a4232;
+    --accent: #7ea2ff; --added: #3fb950; --added-bg: #12301b; --changed: #d29922; --changed-bg: #33270b;
+    --removed: #f97066; --empty: #6c6c73; --head: #202125;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif; }
+code, pre, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+header.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); padding: 12px 24px;
+  display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+header.top h1 { font-size: 15px; font-weight: 600; margin: 0; flex: 1 1 auto; }
+#filter { width: min(360px, 100%); padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--panel); color: var(--ink); font: inherit; }
+label.toggle { color: var(--muted); font-size: 13px; display: flex; gap: 6px; align-items: center; cursor: pointer; }
+main { padding: 8px 24px 64px; }
+nav.toc { margin: 16px 0 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+nav.toc a { font-size: 12.5px; color: var(--ink); text-decoration: none; border: 1px solid var(--line);
+  background: var(--panel); padding: 3px 9px; border-radius: 999px; }
+nav.toc a:hover { border-color: var(--accent); }
+section.file { margin-top: 28px; }
+section.file > h2 { font-size: 16px; margin: 0 0 4px; font-weight: 600; }
+.summary { color: var(--muted); margin: 0 0 10px; max-width: 90ch; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.chip.added { color: var(--added); background: var(--added-bg); border-color: transparent; }
+.chip.changed { color: var(--changed); background: var(--changed-bg); border-color: transparent; }
+.chip.removed { color: var(--removed); border-color: var(--removed); }
+.wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+table.cases { border-collapse: collapse; width: 100%; }
+table.cases > thead th { position: sticky; top: 0; background: var(--head); text-align: left; font-size: 12px;
+  text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600;
+  padding: 8px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+table.cases > thead th.expect { color: var(--added); }
+table.cases > tbody > tr > td { vertical-align: top; padding: 12px; border-bottom: 1px solid var(--line); }
+table.cases > tbody > tr:last-child > td { border-bottom: none; }
+table.cases > tbody > tr.added > td.n { box-shadow: inset 3px 0 0 var(--added); }
+table.cases > tbody > tr.changed > td.n { box-shadow: inset 3px 0 0 var(--changed); }
+td.n { color: var(--muted); font-size: 12px; white-space: nowrap; width: 1%; }
+td.name { min-width: 14em; max-width: 26em; font-weight: 550; }
+td.name .line { display: block; font-weight: 400; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+.badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 0 7px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; }
+.badge.added { color: var(--added); background: var(--added-bg); }
+.badge.changed { color: var(--changed); background: var(--changed-bg); }
+td.short { white-space: nowrap; }
+td.short code.inline { white-space: pre; word-break: normal; }
+td.given { min-width: 22em; }
+td.expect, td.short.expect { background: var(--expect); }
+td.expect { min-width: 20em; border-left: 1px solid var(--expect-line); }
+.field + .field { margin-top: 10px; }
+.label { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 3px; font-weight: 600; }
+.chroma, pre.chroma { background-color: var(--code-bg); }
+pre.chroma { margin: 0; padding: 8px 10px; border-radius: 7px; background: var(--code-bg);
+  font-size: 12.5px; line-height: 1.45; max-width: 80ch; white-space: pre-wrap; overflow-wrap: anywhere; }
+td.expect pre.chroma { background: color-mix(in srgb, var(--code-bg) 70%, var(--expect)); }
+code.inline { font-size: 12.5px; background: var(--code-bg); padding: 1px 6px; border-radius: 5px; white-space: pre-wrap; word-break: break-word; }
+.empty { color: var(--empty); font-style: italic; font-size: 12.5px; }
+.map .entry + .entry { margin-top: 8px; }
+.entry-key { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11.5px; color: var(--accent); margin-bottom: 2px; }
+ol.list { margin: 0; padding-left: 20px; }
+table.steps { border-collapse: collapse; font-size: 12.5px; }
+table.steps th { text-align: left; font-size: 11px; color: var(--muted); font-weight: 600; padding: 2px 10px 4px 0; text-transform: uppercase; letter-spacing: .04em; }
+table.steps td { padding: 3px 10px 3px 0; vertical-align: top; border-top: 1px solid var(--expect-line); }
+td.step-n { color: var(--muted); }
+.none { color: var(--muted); padding: 16px; display: none; }
+.removed-list { color: var(--removed); font-size: 13px; margin: 0 0 12px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>{{.Title}}</h1>
+  <input id="filter" type="search" placeholder="Filter cases: text, or key:value" autocomplete="off">
+  <label class="toggle"><input id="touched" type="checkbox"> Only added and changed</label>
+</header>
+<main>
+{{if .Multi}}<nav class="toc">{{range .Files}}<a href="#{{.ID}}">{{.Path}} <span class="mono">{{len .Cases}}</span></a>{{end}}</nav>{{end}}
+{{range .Files}}
+<section class="file" id="{{.ID}}">
+  <h2 class="mono">{{.Path}}</h2>
+  {{if .Summary}}<p class="summary">{{.Summary}}</p>{{end}}
+  <div class="chips">
+    <span class="chip"><span class="count">{{len .Cases}}</span> cases</span>
+    {{if .Added}}<span class="chip added">{{.Added}} added</span>{{end}}
+    {{if .Changed}}<span class="chip changed">{{.Changed}} changed</span>{{end}}
+    {{if .Removed}}<span class="chip removed">{{len .Removed}} removed</span>{{end}}
+  </div>
+  {{if .Removed}}<p class="removed-list">Removed: {{range $i, $n := .Removed}}{{if $i}}, {{end}}{{$n}}{{end}}</p>{{end}}
+  <div class="wrap">
+  <table class="cases">
+    <thead><tr>
+      <th>#</th><th>{{if .NameKey}}{{.NameKey}}{{else}}case{{end}}</th>
+      {{range .Short}}<th class="{{if .Expect}}expect{{end}}">{{.Key}}</th>{{end}}
+      {{if .Given}}<th>Given</th>{{end}}
+      {{if .Expect}}<th class="expect">Expect</th>{{end}}
+    </tr></thead>
+    <tbody>
+    {{range .Rows}}
+    <tr class="{{.State}}" data-search="{{.Search}}" data-state="{{.State}}">
+      <td class="n">{{.Index}}</td>
+      <td class="name">{{.Name}}{{if .State}}<span class="badge {{.State}}">{{.State}}</span>{{end}}<span class="line mono">line {{.Line}}</span></td>
+      {{range .Short}}<td class="short{{if .Expect}} expect{{end}}">{{if .Missing}}<span class="empty">-</span>{{else}}{{.HTML}}{{end}}</td>{{end}}
+      {{with .Given}}<td class="given">{{range .}}{{if not .Missing}}<div class="field"><div class="label">{{.Key}}</div>{{.HTML}}</div>{{end}}{{end}}</td>{{end}}
+      {{with .Expect}}<td class="expect">{{range .}}{{if not .Missing}}<div class="field"><div class="label">{{.Key}}</div>{{.HTML}}</div>{{end}}{{end}}</td>{{end}}
+    </tr>
+    {{end}}
+    </tbody>
+  </table>
+  <div class="none">No case matches the filter.</div>
+  </div>
+</section>
+{{end}}
+</main>
+<script>
+(function () {
+  var filter = document.getElementById("filter");
+  var touched = document.getElementById("touched");
+  function apply() {
+    var terms = filter.value.toLowerCase().split(/\s+/).filter(Boolean);
+    document.querySelectorAll("section.file").forEach(function (sec) {
+      var shown = 0;
+      sec.querySelectorAll("table.cases > tbody > tr").forEach(function (tr) {
+        var text = tr.dataset.search;
+        var ok = terms.every(function (t) { return text.indexOf(t.replace(":", ": ")) >= 0 || text.indexOf(t) >= 0; });
+        if (touched.checked && !tr.dataset.state) { ok = false; }
+        tr.style.display = ok ? "" : "none";
+        if (ok) { shown++; }
+      });
+      sec.querySelector(".none").style.display = shown ? "none" : "block";
+      sec.querySelector(".count").textContent = shown === sec.querySelectorAll("table.cases > tbody > tr").length ? shown : shown + " of " + sec.querySelectorAll("table.cases > tbody > tr").length;
+    });
+  }
+  filter.addEventListener("input", apply);
+  touched.addEventListener("change", apply);
+})();
+</script>
+</body>
+</html>

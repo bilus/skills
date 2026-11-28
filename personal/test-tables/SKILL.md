@@ -1,0 +1,56 @@
+---
+name: test-tables
+description: Use when showing table-driven test cases kept in YAML files, such as bennu's testdata, as tables. Use it after writing or changing test cases, to present them to the user before implementation, and when the user asks to see a test YAML file, a directory of them, or the cases changed since a commit.
+---
+
+# Test cases as tables
+
+## Overview
+
+`testtable` reads YAML files that hold a list of test cases, one mapping per case, and writes one HTML page with a table per file. A row is a case. The page highlights Go, templ, HTML and JSON, marks cases added or changed since a git revision, and has a filter box.
+
+The tool lives in `tools/testtable` beside this file. `go install ./cmd/testtable` from that directory puts it in `~/go/bin`. Check with `which testtable`, and install it again after a change of the tool.
+
+## Presenting new or changed cases
+
+After writing test cases, and before asking the user to approve them:
+
+1. Write the page of the added and changed cases into the scratchpad:
+
+   ```bash
+   testtable -changed -o "$SCRATCH/new-tests.html" internal/generator2/testdata
+   ```
+
+   `-changed` compares each file with `HEAD` (or `-since REV`). An untracked file counts as all added. Cases removed since the revision show as a list above the table.
+2. Show the page: `SendUserFile` with `display: "render"` in the Claude desktop app, or the browser pane through a static file server on localhost. A `file://` page in the pane is a snapshot, so the filter does not work there.
+3. In the reply, name the page and add only what the table cannot show, such as how the expected text was obtained.
+
+## Viewing files
+
+```bash
+testtable -o "$SCRATCH/cases.html" path/to/cases.yaml other/dir
+```
+
+A directory stands for every `.yaml` and `.yml` file below it. Files in it that hold no list of mappings are skipped; a file named on the command line must hold one. Without `-o` the page goes to standard output. `-open` opens the written page in the default browser.
+
+## How the page reads a file
+
+| Part | Rule |
+|---|---|
+| Case name | the first of `name`, `description`, `title`, `case` among the first case's keys, or `-name KEY` |
+| Own column | a key whose values are all one line of 40 bytes or less and look like no code |
+| Given | the other keys, stacked in one cell, each under its key |
+| Expect | keys that match `want`, `expect`, `error`, `reject`, `panic`, `fail`, `steps`, `absent`, `result`, `output`; a green column |
+| List of mappings | a small table, such as `steps` with `want`, `in` and `click` |
+| Mapping | entries under their keys, such as `files` with one block per file |
+| Code language | from the key (`templ`, `template`, `body`, `state`), a file name's extension, or the text's start (`<`, `package`, `func`, JSON) |
+| Summary | the comment above the first case, without a line that starts with "Code generated" |
+
+## Common mistakes
+
+| Mistake | Fix |
+|---|---|
+| A long reply that repeats every case as text | Show the page, and write only what it lacks |
+| `-changed` in a directory outside a git repository | Every case counts as added; say so, or omit `-changed` |
+| A stale `testtable` after editing the tool | `go install ./cmd/testtable` in `tools/testtable` |
+| Opening the page as `file://` in the browser pane | Serve the scratchpad on localhost, or use `SendUserFile` |

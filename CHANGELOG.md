@@ -6,6 +6,12 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ---
 
+## personal/test-tables
+
+### [0.1.0] - 2026-11-28
+
+Initial release. The `testtable` command reads YAML files whose document is a list of mappings and writes one HTML page with a table per file: the case's name and line, short plain values in their own columns, other inputs stacked under Given, and keys such as `want`, `error` and `steps` under a green Expect column. A list of mappings shows as a small table and a mapping as entries under their keys. chroma highlights Go, templ, HTML, JSON and YAML, in a light and a dark theme. `-changed` keeps the cases added or changed since `-since` (default `HEAD`) and lists the removed ones; the page has a text filter and a switch for added and changed cases. Tested with unit tests of parsing, comparison and rendering, and by hand on 25 of bennu's case files, from `internal/generator2/testdata`, `form`, `internal/gosrc` and `internal/generator`.
+
 ## style-clarity-and-grace
 
 ### [0.1.0] - 2026-11-21
