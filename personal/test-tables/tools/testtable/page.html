@@ -8,7 +8,7 @@
 {{.CodeCSS}}
 :root {
   --bg: #fbfaf8; --panel: #ffffff; --ink: #1d1d1f; --muted: #6b6b70; --line: #e6e3de;
-  --code-bg: #f1f2f4; --given: #ffffff; --expect-line: #d9dbe0;
+  --given: #ffffff; --expect-line: #d9dbe0;
   --accent: #2f5bd3; --added: #1a7f37; --added-bg: #dafbe1; --changed: #9a6700; --changed-bg: #fff4d6;
   --removed: #b42318; --empty: #a0a0a6; --head: #f4f2ee;
   --pass: #1f9d55; --fail: #d1242f; --skip: #d4a017;
@@ -17,7 +17,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #131416; --panel: #1a1b1e; --ink: #e8e8ea; --muted: #9a9aa2; --line: #2c2d31;
-    --code-bg: #222328; --given: #1a1b1e; --expect-line: #3a3b40;
+    --given: #1a1b1e; --expect-line: #3a3b40;
     --accent: #7ea2ff; --added: #3fb950; --added-bg: #12301b; --changed: #d29922; --changed-bg: #33270b;
     --removed: #f97066; --empty: #6c6c73; --head: #202125;
     --pass: #3fb950; --fail: #f85149; --skip: #e3b341;
@@ -69,10 +69,10 @@ td.given { min-width: 22em; }
 td.expect { min-width: 20em; border-left: 1px solid var(--expect-line); }
 .field + .field { margin-top: 10px; }
 .label { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 3px; font-weight: 600; }
-.chroma, pre.chroma { background-color: var(--code-bg); }
-pre.chroma { margin: 0; padding: 8px 10px; border-radius: 7px; background: var(--code-bg);
+.chroma, pre.chroma { background-color: transparent; }
+pre.chroma { margin: 0; padding: 8px 10px; border-radius: 7px; box-shadow: inset 0 0 0 1px var(--line);
   font-size: 12.5px; line-height: 1.45; max-width: 80ch; white-space: pre-wrap; overflow-wrap: anywhere; }
-code.inline { font-size: 12.5px; background: var(--code-bg); padding: 1px 6px; border-radius: 5px; white-space: pre-wrap; word-break: break-word; }
+code.inline { font-size: 12.5px; box-shadow: inset 0 0 0 1px var(--line); padding: 1px 6px; border-radius: 5px; white-space: pre-wrap; word-break: break-word; }
 .empty { color: var(--empty); font-style: italic; font-size: 12.5px; }
 .map .entry + .entry { margin-top: 8px; }
 .entry-key { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11.5px; color: var(--accent); margin-bottom: 2px; }
