@@ -130,7 +130,7 @@ body:not(.has-results) .dot { display: none; }
     </tr></thead>
     <tbody>
     {{range .Rows}}
-    <tr class="{{.State}}" data-search="{{.Search}}" data-state="{{.State}}" data-name="{{.Name}}">
+    <tr class="{{.State}}" data-search="{{.Search}}" data-state="{{.State}}" data-name="{{.Name}}" data-index="{{.Index}}">
       <td class="n"><span class="dot"></span>{{.Index}}</td>
       <td class="name">{{.Name}}{{if .State}}<span class="badge {{.State}}">{{.State}}</span>{{end}}<span class="line mono">line {{.Line}}</span></td>
       {{range .Short}}<td class="short{{if .Expect}} expect{{end}}">{{if .Missing}}<span class="empty">-</span>{{else}}{{.HTML}}{{end}}</td>{{end}}
@@ -147,19 +147,40 @@ body:not(.has-results) .dot { display: none; }
 </main>
 <script>
 (function () {
-  // Results come from the query string: ?fail=NAME&skip=NAME&pass=NAME, each
-  // repeated, and rest=pass|fail|skip for the cases that no name matches. A
-  // name is a case's name, or a go test name such as
+  // Results come from the query string: ?fail=1,2,5-7&pass=NAME&skip=..., each
+  // parameter repeatable, and rest=pass|fail|skip for the cases that nothing
+  // matches. A value is a comma-separated list of case numbers as the page
+  // shows them, ranges such as 5-7, and stem:3 for a number in one file; or,
+  // when it is no such list, one case's name or a go test name such as
   // TestGenerate/values_urls/a_link_with_a_protocol, where spaces are
-  // underscores. When several names match one case, fail wins over skip,
+  // underscores. When several values match one case, fail wins over skip,
   // and skip over pass.
   function norm(s) { return s.trim().replace(/\s+/g, "_").toLowerCase(); }
+  var numberRef = /^\s*(?:([\w.-]+):)?(\d+)(?:-(\d+))?\s*$/;
+  function matches(m, tr, name, stem, stems) {
+    if (!m.parts) {
+      var n = parseInt(tr.dataset.index, 10);
+      return (!m.file || m.file === stem) && n >= m.from && n <= m.to;
+    }
+    if (m.parts.indexOf(name) < 0) { return false; }
+    var namesFile = m.parts.some(function (p) { return stems[p]; });
+    return !namesFile || m.parts.indexOf(stem) >= 0;
+  }
   function markResults() {
     var params = new URLSearchParams(location.search);
     var marks = [];
     ["pass", "skip", "fail"].forEach(function (result) {
-      params.getAll(result).forEach(function (name) {
-        if (name.trim()) { marks.push({ result: result, parts: norm(name).split("/") }); }
+      params.getAll(result).forEach(function (value) {
+        if (!value.trim()) { return; }
+        var numbers = value.split(",").map(function (piece) { return numberRef.exec(piece); });
+        if (numbers.every(Boolean)) {
+          numbers.forEach(function (m) {
+            var from = parseInt(m[2], 10);
+            marks.push({ result: result, file: m[1] ? norm(m[1]) : "", from: from, to: m[3] ? parseInt(m[3], 10) : from });
+          });
+          return;
+        }
+        marks.push({ result: result, parts: norm(value).split("/") });
       });
     });
     var rest = params.get("rest");
@@ -175,9 +196,7 @@ body:not(.has-results) .dot { display: none; }
         var name = norm(tr.dataset.name);
         var result = "";
         marks.forEach(function (m) {
-          if (m.parts.indexOf(name) < 0) { return; }
-          var namesFile = m.parts.some(function (p) { return stems[p]; });
-          if (namesFile && m.parts.indexOf(stem) < 0) { return; }
+          if (!matches(m, tr, name, stem, stems)) { return; }
           if (!result || rank[m.result] > rank[result]) { result = m.result; }
         });
         if (!result && rank[rest]) { result = rest; }

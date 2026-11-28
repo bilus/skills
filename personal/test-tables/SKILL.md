@@ -32,17 +32,25 @@ After writing test cases, and before asking the user to approve them:
 The page reads results from its query string and marks each case with a dot and a light tint of its row: green for pass, red for fail, yellow for skip.
 
 ```text
-new-tests.html?fail=a call of a script declaration&skip=NAME&rest=pass
+new-tests.html?fail=1,2,3,4&pass=8-10&skip=values_urls:5&rest=pass
 ```
 
 | Parameter | Meaning |
 |---|---|
-| `pass`, `fail`, `skip` | a case's name; repeat the parameter for each case |
-| `rest` | the result of every case that no name matches |
+| `pass`, `fail`, `skip` | case numbers as the page shows them in the `#` column, separated by commas; or one case's name |
+| `rest` | the result of every case that no value matches |
 
-A name may be the case's name as written, or a `go test` name such as `TestGenerate/values_urls/a_struct/plain`, with spaces as underscores; case does not matter. A `go test` name that holds a file's stem marks the case of that file alone. When several names match one case, such as the `plain` and `live` subtests of one case, fail wins over skip and skip over pass. The header of each file counts the results, and the filter accepts `result:fail`, `result:skip`, `result:pass` and `result:none`.
+| Value | Marks |
+|---|---|
+| `3` | case 3 of every file on the page |
+| `5-7` | cases 5 to 7 of every file |
+| `values_urls:5` | case 5 of the file `values_urls.yaml` alone |
+| `a struct` | the case with that name, in any file |
+| `TestGenerate/values_urls/a_struct/plain` | the case `a struct` of `values_urls.yaml` |
 
-To present tests before the implementation, mark the failing cases from `go test -json` output with `fail` and the rest with `rest=pass`. URL-encode the names. The query needs a page served over http or opened by the default browser; `SendUserFile` shows the page without one.
+A value that is no list of numbers counts as one name, commas included. Each parameter may repeat. With `-changed` the page keeps each case's number from the whole file. A name may be the case's name as written, or a `go test` name such as `TestGenerate/values_urls/a_struct/plain`, with spaces as underscores; case does not matter. A `go test` name that holds a file's stem marks the case of that file alone. When several names match one case, such as the `plain` and `live` subtests of one case, fail wins over skip and skip over pass. The header of each file counts the results, and the filter accepts `result:fail`, `result:skip`, `result:pass` and `result:none`.
+
+To present tests before the implementation, mark the failing cases by number, or by their `go test` names, with `fail`, and the rest with `rest=pass`. URL-encode names. The query needs a page served over http or opened by the default browser; `SendUserFile` shows the page without one.
 
 ## Viewing files
 
