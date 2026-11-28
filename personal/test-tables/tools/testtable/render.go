@@ -6,6 +6,7 @@ import (
 	"html"
 	"html/template"
 	"io"
+	"path/filepath"
 	"regexp"
 	"strings"
 
@@ -47,6 +48,7 @@ type pageData struct {
 type fileView struct {
 	File
 	ID      string
+	Stem    string   // the file's name without its extension, as Go's subtests name it
 	Short   []Column // keys with their own column
 	Given   []Column // long inputs, stacked in one column
 	Expect  []Column // long expected results, stacked in one column
@@ -81,6 +83,7 @@ func newFileView(index int, f File) fileView {
 	v := fileView{
 		File:    f,
 		ID:      fmt.Sprintf("f%d-%s", index, strings.Trim(nonID.ReplaceAllString(f.Path, "-"), "-")),
+		Stem:    strings.TrimSuffix(filepath.Base(f.Path), filepath.Ext(f.Path)),
 		Short:   nil,
 		Given:   nil,
 		Expect:  nil,

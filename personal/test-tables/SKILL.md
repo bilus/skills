@@ -27,6 +27,23 @@ After writing test cases, and before asking the user to approve them:
 2. Show the page: `SendUserFile` with `display: "render"` in the Claude desktop app, or the browser pane through a static file server on localhost. A `file://` page in the pane is a snapshot, so the filter does not work there.
 3. In the reply, name the page and add only what the table cannot show, such as how the expected text was obtained.
 
+## Showing test results
+
+The page reads results from its query string and marks each case with a dot and a light tint of its row: green for pass, red for fail, yellow for skip.
+
+```text
+new-tests.html?fail=a call of a script declaration&skip=NAME&rest=pass
+```
+
+| Parameter | Meaning |
+|---|---|
+| `pass`, `fail`, `skip` | a case's name; repeat the parameter for each case |
+| `rest` | the result of every case that no name matches |
+
+A name may be the case's name as written, or a `go test` name such as `TestGenerate/values_urls/a_struct/plain`, with spaces as underscores; case does not matter. A `go test` name that holds a file's stem marks the case of that file alone. When several names match one case, such as the `plain` and `live` subtests of one case, fail wins over skip and skip over pass. The header of each file counts the results, and the filter accepts `result:fail`, `result:skip`, `result:pass` and `result:none`.
+
+To present tests before the implementation, mark the failing cases from `go test -json` output with `fail` and the rest with `rest=pass`. URL-encode the names. The query needs a page served over http or opened by the default browser; `SendUserFile` shows the page without one.
+
 ## Viewing files
 
 ```bash
