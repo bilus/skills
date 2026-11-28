@@ -1,0 +1,107 @@
+[
+ {
+  "id": "A1",
+  "ideas_ai_share": 0.85,
+  "ideas_prediction": "ai",
+  "prose_ai_share": 0.85,
+  "prose_prediction": "ai"
+ },
+ {
+  "id": "A2",
+  "ideas_ai_share": 0.8,
+  "ideas_prediction": "ai-leaning",
+  "prose_ai_share": 0.88,
+  "prose_prediction": "ai"
+ },
+ {
+  "id": "A3",
+  "ideas_ai_share": 0.82,
+  "ideas_prediction": "ai",
+  "prose_ai_share": 0.8,
+  "prose_prediction": "ai"
+ },
+ {
+  "id": "A4",
+  "ideas_ai_share": 0.72,
+  "ideas_prediction": "ai-leaning",
+  "prose_ai_share": 0.85,
+  "prose_prediction": "ai"
+ },
+ {
+  "id": "A5",
+  "ideas_ai_share": 0.78,
+  "ideas_prediction": "ai-leaning",
+  "prose_ai_share": 0.88,
+  "prose_prediction": "ai"
+ },
+ {
+  "id": "H1",
+  "ideas_ai_share": 0.03,
+  "ideas_prediction": "human",
+  "prose_ai_share": 0.02,
+  "prose_prediction": "human"
+ },
+ {
+  "id": "H2",
+  "ideas_ai_share": 0.04,
+  "ideas_prediction": "human",
+  "prose_ai_share": 0.03,
+  "prose_prediction": "human"
+ },
+ {
+  "id": "H3",
+  "ideas_ai_share": 0.03,
+  "ideas_prediction": "human",
+  "prose_ai_share": 0.04,
+  "prose_prediction": "human"
+ },
+ {
+  "id": "H4",
+  "ideas_ai_share": 0.02,
+  "ideas_prediction": "human",
+  "prose_ai_share": 0.04,
+  "prose_prediction": "human"
+ },
+ {
+  "id": "H5",
+  "ideas_ai_share": 0.02,
+  "ideas_prediction": "human",
+  "prose_ai_share": 0.02,
+  "prose_prediction": "human"
+ },
+ {
+  "id": "M1",
+  "ideas_ai_share": 0.08,
+  "ideas_prediction": "human",
+  "prose_ai_share": 0.88,
+  "prose_prediction": "ai-leaning"
+ },
+ {
+  "id": "M2",
+  "ideas_ai_share": 0.08,
+  "ideas_prediction": "human",
+  "prose_ai_share": 0.75,
+  "prose_prediction": "ai-leaning"
+ },
+ {
+  "id": "M3",
+  "ideas_ai_share": 0.05,
+  "ideas_prediction": "human",
+  "prose_ai_share": 0.8,
+  "prose_prediction": "ai-leaning"
+ },
+ {
+  "id": "M4",
+  "ideas_ai_share": 0.4,
+  "ideas_prediction": "mixed",
+  "prose_ai_share": 0.55,
+  "prose_prediction": "mixed"
+ },
+ {
+  "id": "M5",
+  "ideas_ai_share": 0.4,
+  "ideas_prediction": "mixed",
+  "prose_ai_share": 0.5,
+  "prose_prediction": "mixed"
+ }
+]

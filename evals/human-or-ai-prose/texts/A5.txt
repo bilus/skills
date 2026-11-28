@@ -1,0 +1,15 @@
+I started using Vim in 2015 because the guy who sat next to me at my first job used it, and I wanted him to think I was serious. That was the whole reason. He left the company eight months later. I stayed with Vim for ten years.
+
+Last month I moved to Helix, and I am still a bit annoyed about it, mostly at myself.
+
+The trigger was dumb. I spent a Sunday afternoon trying to get my LSP setup working again after a plugin update. I had something like forty plugins, a vimrc that was 600 lines long, and a folder of Lua files I had copied from a blog post in 2021 and never fully understood. Autocomplete broke, then the fix for autocomplete broke the Go formatter, and at some point I realized I had not written a single line of actual code that day. My wife asked what I was doing and I said "configuring" and she just nodded, the way you nod at someone who tells you they are reorganizing the garage for the third time.
+
+A friend had been bugging me about Helix for a year. I installed it mostly to prove him wrong. Language servers worked out of the box. Tree-sitter highlighting worked. I opened a Go project and jumped to a definition without touching a config file. That was a little humiliating, honestly.
+
+The hard part is the keys. Helix flips the Vim grammar around: you select first, then act. So instead of dw you press w and then d. It sounds like a small thing. It is not. For the first week my hands kept doing the old thing and I deleted text I did not mean to delete about every ten minutes. I typed :wq into a Slack message twice. I still reach for ci( and get something slightly wrong.
+
+There are things I miss. Macros felt more natural in Vim. I had a few custom mappings that I built up over years, and some of them have no clean equivalent yet. Plugins are basically not a thing in Helix right now, which was the point, but sometimes I want one.
+
+But my config file is now 23 lines. I know what every one of them does. When something breaks, and it has not really broken yet, I will at least know where to look.
+
+I have not told the guy from my first job. I don't even know where he works now. I kind of hope he switched too.

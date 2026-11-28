@@ -6,6 +6,12 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ---
 
+## human-or-ai-prose
+
+### [0.1.0] - 2026-11-28
+
+Initial release. A procedure for judging whether a human or an AI language model produced a text, taken from the final detection prompt (`prompts/RQ1/joint.txt`, MIT) of Desai et al., "Frontier models need only one text to unmask its human or AI author" (arXiv 2611.26216). The agent gives two independent verdicts, one for the ideas and one for the prose, lists evidence items with an exact quote and a reason before each verdict, and ends each part with an AI share from 0 to 1 and one of five labels. The definitions, the independence rules, the categories and the answer format are copied from the prompt. Four rules are added and marked with their source: a date in the text is not evidence about the prose (from the paper's failure analysis), recognizing the piece is evidence about the ideas only, a short text gets a note that the evidence is thin, and the judge finds cues in the text instead of matching a list of tells; the last three are untested. The paper's figures in the skill were read from the arXiv HTML through a page summarizer and not checked against the PDF. Tested once with one sub-agent per text on 15 texts (5 human, 5 AI, 3 AI rewrites of human posts, 2 half human and half AI): 15 of 15 by criteria fixed before the run, with Claude Fable 5.2 as the judge and no baseline without the skill. Corpus, scorer and limits are in `evals/human-or-ai-prose/`. Ships with a human-facing `README.md` and the upstream license notice.
+
 ## style-clarity-and-grace
 
 ### [0.1.0] - 2026-11-21

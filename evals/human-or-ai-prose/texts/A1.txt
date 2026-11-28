@@ -1,0 +1,13 @@
+Microservices are often presented as the default architecture for modern software. For a small startup, they deserve a closer look before the team commits to them, because the benefits arrive later than the costs.
+
+The main appeal is independence. Each service can be deployed on its own schedule, written in a suitable language, and scaled according to its load. Teams can own a service end to end, which reduces coordination when several people work at once. Failures can also be isolated: a bug in the recommendation service does not have to bring down checkout.
+
+These benefits depend on size. A startup with four engineers does not have several teams to coordinate, and the boundaries between services are hard to draw when the product itself changes every week. Splitting code too early tends to lock in the wrong boundaries. A change that would have been a single function call in a monolith becomes a network request, a schema change, a version bump, and a deployment order problem.
+
+The operational cost is the larger one. Each service needs deployment pipelines, monitoring, logging, configuration, and on-call coverage. Tracing a single user request across five services takes more effort than reading one stack trace. Distributed systems also bring partial failure, timeouts, retries, and eventual consistency, all of which a small team must understand well enough to get right. Many startups find they spend a surprising share of their week running infrastructure.
+
+Testing gets harder as well. Integration tests need running dependencies or careful mocks, and the contract between services can drift without anyone noticing until production. A modular monolith offers a middle path: clear module boundaries inside one deployable unit, with the option to extract a service later when a real need appears.
+
+Hiring is another factor. Microservices can make onboarding slower because a new engineer must learn several repositories, deployment paths, and service owners before shipping anything meaningful.
+
+The practical question is not whether microservices are good or bad. It is whether the team has a specific problem that independent deployment or scaling would solve today. If the answer is a vague hope for future scale, a single well-structured application is usually the cheaper choice. Splitting services is easy to start and expensive to undo, so the decision deserves to be made with evidence rather than fashion.

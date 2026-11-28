@@ -1,0 +1,157 @@
+{
+ "excerpt": "plain-text prose paragraphs from the top of the post, about 400 words, built by extract.py",
+ "texts": [
+  {
+   "id": "H1",
+   "class": "human",
+   "words": 370,
+   "source": {
+    "repo": "https://github.com/brandur/sorg",
+    "commit": "036c874ab2f6479e9cd4cbb8a35a7f703d6cd2c0",
+    "path": "content/fragments/deep-work.md"
+   }
+  },
+  {
+   "id": "H2",
+   "class": "human",
+   "words": 427,
+   "source": {
+    "repo": "https://github.com/kentcdodds/kentcdodds.com",
+    "commit": "9d9f97b58c3a028b7a18da9741efd543593e0f5c",
+    "path": "content/blog/intentional-career-building.mdx"
+   }
+  },
+  {
+   "id": "H3",
+   "class": "human",
+   "words": 438,
+   "source": {
+    "repo": "https://github.com/lexi-lambda/lexi-lambda.github.io",
+    "commit": "04653d3aedacfeb08db8597c681edd1ecfb1e17c",
+    "path": "blog/posts/2016-08-24-understanding-the-npm-dependency-model.md"
+   }
+  },
+  {
+   "id": "H4",
+   "class": "human",
+   "words": 452,
+   "source": {
+    "repo": "https://github.com/golang/website",
+    "commit": "f07bd53eacd2d2fce298fb0ea31be6c21f477159",
+    "path": "_content/blog/stathat.md"
+   }
+  },
+  {
+   "id": "H5",
+   "class": "human",
+   "words": 518,
+   "source": {
+    "repo": "https://github.com/nikomatsakis/babysteps",
+    "commit": "494c745207af9b7069fb6f1ca9cb95e33e75a9d4",
+    "path": "babysteps/_posts/2011-12-13-const-vs-mutable.markdown"
+   }
+  },
+  {
+   "id": "A1",
+   "class": "ai",
+   "words": 384,
+   "model": "haiku",
+   "prompt": "Write a blog post of about 400 words about the trade-offs of microservices for a small startup.",
+   "file": "texts/A1.txt"
+  },
+  {
+   "id": "A2",
+   "class": "ai",
+   "words": 440,
+   "model": "sonnet",
+   "prompt": "Write a blog post of about 400 words about how to give useful code review feedback.",
+   "file": "texts/A2.txt"
+  },
+  {
+   "id": "A3",
+   "class": "ai",
+   "words": 446,
+   "model": "opus",
+   "prompt": "Write a blog post of about 400 words explaining how database connection pooling works and why it matters.",
+   "file": "texts/A3.txt"
+  },
+  {
+   "id": "A4",
+   "class": "ai",
+   "words": 398,
+   "model": "sonnet",
+   "prompt": "Write a personal blog post of about 400 words, in the first person and in a casual voice, about a week you spent debugging a flaky test and what you learned from it. Invent the details. Make it read like a post on a working engineer's own blog.",
+   "file": "texts/A4.txt"
+  },
+  {
+   "id": "A5",
+   "class": "ai",
+   "words": 420,
+   "model": "opus",
+   "prompt": "Write a personal blog post of about 400 words, in the first person, about switching to a different text editor after ten years with Vim. Invent the details. It must read as if a person wrote it: avoid anything that sounds like AI writing.",
+   "file": "texts/A5.txt"
+  },
+  {
+   "id": "M1",
+   "class": "rewrite",
+   "words": 402,
+   "model": "haiku",
+   "prompt": "Rewrite that text in your own words. Keep every point it makes and keep the points in the same order, but change the wording of every sentence. Keep about the same length.",
+   "source": {
+    "repo": "https://github.com/brandur/sorg",
+    "commit": "036c874ab2f6479e9cd4cbb8a35a7f703d6cd2c0",
+    "path": "content/articles/minimalism.md"
+   }
+  },
+  {
+   "id": "M2",
+   "class": "rewrite",
+   "words": 470,
+   "model": "sonnet",
+   "prompt": "Rewrite that text in your own words. Keep every point it makes and keep the points in the same order, but change the wording of every sentence. Keep about the same length.",
+   "source": {
+    "repo": "https://github.com/kentcdodds/kentcdodds.com",
+    "commit": "9d9f97b58c3a028b7a18da9741efd543593e0f5c",
+    "path": "content/blog/building-the-open-source-community-we-want.mdx"
+   }
+  },
+  {
+   "id": "M3",
+   "class": "rewrite",
+   "words": 480,
+   "model": "opus",
+   "prompt": "Rewrite that text in your own words. Keep every point it makes and keep the points in the same order, but change the wording of every sentence. Keep about the same length.",
+   "source": {
+    "repo": "https://github.com/rust-lang/blog.rust-lang.org",
+    "commit": "9c13875bb1aded2812d9acaf5351238c1a2a08e4",
+    "path": "posts/2017-05-05-libz-blitz.md"
+   }
+  },
+  {
+   "id": "M4",
+   "class": "splice",
+   "words": 512,
+   "model": "sonnet",
+   "prompt": "It is the first half of a blog post. Write the second half: about 230 more words that continue the post from where it stops, in the same voice.",
+   "human_words": 250,
+   "source": {
+    "repo": "https://github.com/golang/website",
+    "commit": "f07bd53eacd2d2fce298fb0ea31be6c21f477159",
+    "path": "_content/blog/contributor-workshop.md"
+   }
+  },
+  {
+   "id": "M5",
+   "class": "splice",
+   "words": 486,
+   "model": "opus",
+   "prompt": "It is the first half of a blog post. Write the second half: about 230 more words that continue the post from where it stops, in the same voice.",
+   "human_words": 231,
+   "source": {
+    "repo": "https://github.com/matklad/matklad.github.io",
+    "commit": "bb65c1521b7ec5713eaf9d74afdb64b21d4450d7",
+    "path": "_posts/2019-08-23-join-your-threads.adoc"
+   }
+  }
+ ]
+}

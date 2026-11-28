@@ -1,0 +1,17 @@
+Most advice about code review focuses on what to look for. Far less is said about how to word what you found, and that is where reviews succeed or fail. A correct comment that the author cannot act on, or reads as an attack, costs more than it saves.
+
+Start by reading the whole change before writing anything. Many questions you would raise on the third file are answered in the fifth. If you comment as you go, you end up retracting half of it, and the author has to sort out which remarks still stand.
+
+Be specific about the problem and about where it is. "This is confusing" tells the author nothing. "I could not tell from the name whether retry_count includes the first attempt" tells them exactly what to fix. Better still, say what you would try instead. A concrete suggestion saves a round trip, even if the author ends up choosing something else.
+
+Explain the reason behind a request. If you ask for a change because it will break under concurrent writes, say so. Authors who understand the reason will fix the other three places with the same flaw, and they will not repeat it in the next change. A bare instruction teaches nothing and invites an argument about taste.
+
+Separate what must change from what you merely prefer. A prefix such as "nit:" or "optional:" takes a few characters and saves the author from guessing which comments block the merge. If every comment looks equally urgent, people either do all of them and resent it, or skip them all and miss the one that mattered.
+
+Ask questions when you are unsure. "Is there a reason this skips validation?" is more useful than "This skips validation," because sometimes there is a reason and you did not know it. When there is no reason, the question still gets the point across.
+
+Say what is good, too. If someone found a clean way to handle an awkward case, tell them. This is not flattery. It shows that you read the code closely, and it makes your criticism easier to accept.
+
+Finally, remember that you are commenting on code, not on the person. Write "this function does two things" rather than "you wrote a function that does two things." The change is the same, but the second version gives the author something to defend.
+
+If a thread goes past two or three exchanges, stop typing and talk. A short call settles in five minutes what a comment chain will not settle in a day. Then write down the outcome in the review so the next reader knows what was decided.

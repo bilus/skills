@@ -1,0 +1,13 @@
+Last week I lost four days to a test that failed about one run in fifteen. I want to write it down while it still annoys me, because I suspect the lesson will fade faster than the irritation.
+
+The test was an integration test for our invoice export. It created three invoices, ran the export job, and checked that the resulting CSV had the rows in the right order. On my laptop it passed every time. In CI it failed now and then, with the rows swapped. My first guess was timing, so I added a sleep. That made it fail less often, which is the worst possible outcome, because it convinced me I was on the right track.
+
+On Tuesday I gave up on guessing and made it fail on purpose. I wrapped the test in a loop of two hundred runs and logged the full CSV on each failure. Every failing run had the same pattern: two invoices created in the same millisecond. The export sorted by creation timestamp, and with a tie the database returned them in whatever order it liked. The sleep had only made ties less likely.
+
+The real bug was not in the test. The export had no tiebreaker, so real customers with batch imports could have seen unstable ordering too. I added the invoice id as a secondary sort key, and the test stopped failing. I ran it four hundred times to be sure, and it passed every one.
+
+A few things I am taking from this. First, a sleep is never a fix. If adding one makes a flaky test better, you have learned that the problem involves timing, nothing more. Second, reproducing a failure is most of the work. I spent two days reasoning about the code and about ten minutes, once I tried it, getting a loop that failed on demand. I should have built the loop on Monday.
+
+Third, I nearly marked the test as skipped on Wednesday out of frustration. A teammate talked me out of it, and I am glad. The test was right and the product was wrong.
+
+I also changed one habit. When a failure shows up only in CI, I now ask what differs about CI before I ask what is wrong with my code. Here the answer was that its database was faster, so more rows landed in the same millisecond.
