@@ -9,7 +9,7 @@ description: Use when showing table-driven test cases kept in YAML files, such a
 
 `testtable` reads YAML files that hold a list of test cases, one mapping per case, and writes one HTML page with a table per file. A row is a case. The page highlights Go, templ, HTML and JSON, marks cases added or changed since a git revision, and has a filter box.
 
-The tool lives in `tools/testtable` beside this file. `go install ./cmd/testtable` from that directory puts it in `~/go/bin`. Check with `which testtable`, and install it again after a change of the tool.
+The tool lives in `tools/testtable` beside this file. `go build -o ~/.local/bin/testtable ./cmd/testtable` from that directory installs it beside my other tools. Check with `which testtable`, and build it again after a change of the tool.
 
 ## Presenting new or changed cases
 
@@ -22,6 +22,8 @@ After writing test cases, and before asking the user to approve them:
    ```
 
    `-changed` compares each file with `HEAD` (or `-since REV`). An untracked file counts as all added. Cases removed since the revision show as a list above the table.
+
+   When the new cases are already committed, compare with the commit before them: `-since HEAD~1` for one commit, or `-since "$(git merge-base HEAD main)"` for a branch. With no added or changed case in any file, the command prints `no file of test cases to show` and exits with status 1.
 2. Show the page: `SendUserFile` with `display: "render"` in the Claude desktop app, or the browser pane through a static file server on localhost. A `file://` page in the pane is a snapshot, so the filter does not work there.
 3. In the reply, name the page and add only what the table cannot show, such as how the expected text was obtained.
 
@@ -52,5 +54,6 @@ A directory stands for every `.yaml` and `.yml` file below it. Files in it that 
 |---|---|
 | A long reply that repeats every case as text | Show the page, and write only what it lacks |
 | `-changed` in a directory outside a git repository | Every case counts as added; say so, or omit `-changed` |
-| A stale `testtable` after editing the tool | `go install ./cmd/testtable` in `tools/testtable` |
+| `no file of test cases to show` after committing the cases | `-since` the commit before them |
+| A stale `testtable` after editing the tool | `go build -o ~/.local/bin/testtable ./cmd/testtable` in `tools/testtable` |
 | Opening the page as `file://` in the browser pane | Serve the scratchpad on localhost, or use `SendUserFile` |

@@ -5,7 +5,7 @@ A skill and a command, `testtable`, that show YAML files of table-driven test ca
 Each file becomes one table. A case is a row: its name, short values in their own columns, inputs stacked under "Given", and expected results under "Expect". Code is highlighted with chroma. `-changed` keeps only the cases added or changed since a git revision and lists the removed ones.
 
 ```bash
-cd tools/testtable && go install ./cmd/testtable
+cd tools/testtable && go build -o ~/.local/bin/testtable ./cmd/testtable
 testtable -changed -o /tmp/new.html path/to/testdata
 ```
 

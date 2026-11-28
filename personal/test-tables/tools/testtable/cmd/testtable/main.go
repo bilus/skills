@@ -77,7 +77,7 @@ func run(args []string, out string, touched bool, since, nameKey, title string, 
 		return err //nolint:wrapcheck // A failed write to standard output needs no context.
 	}
 	if err := os.WriteFile(out, page.Bytes(), 0o600); err != nil {
-		return fmt.Errorf("write %s: %w", out, err)
+		return err //nolint:wrapcheck // The error names the path.
 	}
 	if open {
 		return exec.Command("open", out).Run() //nolint:wrapcheck,gosec // The user names the page.
@@ -89,7 +89,7 @@ func run(args []string, out string, touched bool, since, nameKey, title string, 
 func read(path, nameKey, since string) (testtable.File, error) {
 	src, err := os.ReadFile(path) //nolint:gosec // The user names the files.
 	if err != nil {
-		return testtable.File{}, fmt.Errorf("read %s: %w", path, err)
+		return testtable.File{}, err //nolint:wrapcheck // The error names the path.
 	}
 	f, err := testtable.Parse(path, src, nameKey)
 	if err != nil {
@@ -129,7 +129,7 @@ func expand(args []string) ([]string, map[string]bool, error) {
 	for _, a := range args {
 		info, err := os.Stat(a)
 		if err != nil {
-			return nil, nil, fmt.Errorf("stat %s: %w", a, err)
+			return nil, nil, err //nolint:wrapcheck // The error names the path.
 		}
 		if !info.IsDir() {
 			paths = append(paths, a)
