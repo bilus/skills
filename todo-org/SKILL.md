@@ -27,6 +27,7 @@ description: Use when a project keeps its current work in todo.org, when the use
 - An entry is an org heading. Its state is `TODO`, `DONE` or none. The page reads any other keyword, `NEXT` included, as part of the title.
 - Tags go at the end of the heading, as `:issue13:`.
 - The page pins `* Next steps` above the outline. It lists the entries to pick from, one per line: `- #ce96d Requirements for issue 13.`
+- The page's URL holds its two checkboxes: `?done=hide` checks "hide DONE" and `?open=all` checks "open bodies". A click on either box updates the URL in place and leaves `hl` as it was.
 - Never write or guess an id. Run `python3 tools/plan.py --ids` and copy it. `--find ID` prints one entry with its body.
 - An id is a hash of the entry's outline path: its title and the titles above it. It survives body edits, `TODO` turning `DONE` and moves among siblings. Retitling the entry or a heading above it gives it a new id, so rerun `--ids` and update every `#id` that pointed at it. The page shows an unknown `#id` as plain text instead of a link.
 - An entry's body says what the work is and, once decided, why one approach beat the obvious one.

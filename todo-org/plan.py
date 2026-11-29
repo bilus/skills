@@ -18,6 +18,10 @@ The page pins the top-level "* Next steps" heading, with any entries under it,
 above the outline, and shows a hint when todo.org has no such heading. A
 "#id" of a known entry in any title or body becomes a link that opens the
 entry, scrolls to it and marks it for a moment.
+
+The page's URL holds the two checkboxes: "done=hide" checks "hide DONE" and
+"open=all" checks "open bodies". A click on either box rewrites the URL in
+place and leaves "hl" and every other parameter as it was.
 """
 import hashlib
 import html
@@ -115,7 +119,16 @@ PAGE = """<!doctype html>
 <main id="plan"></main>
 <script>
   let last = "";
-  const hl = new Set((new URLSearchParams(location.search).get("hl") || "").split(",").filter(Boolean));
+  const params = new URLSearchParams(location.search);
+  const hl = new Set((params.get("hl") || "").split(",").filter(Boolean));
+  const urlBoxes = {hideDone: ["done", "hide"], openAll: ["open", "all"]};
+  for (const [id, [name, value]] of Object.entries(urlBoxes)) document.getElementById(id).checked = params.get(name) === value;
+  function keepInUrl(id) {
+    const [name, value] = urlBoxes[id];
+    const rest = location.search.slice(1).split("&").filter(p => p && p.split("=")[0] !== name);
+    if (document.getElementById(id).checked) rest.push(name + "=" + value);
+    history.replaceState(history.state, "", location.pathname + (rest.length ? "?" + rest.join("&") : "") + location.hash);
+  }
   let firstRender = true;
   let known = new Set();
   const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -194,7 +207,7 @@ PAGE = """<!doctype html>
     el.scrollIntoView({block: "center"});
     setTimeout(() => el.classList.remove("flash"), 1500);
   }, true);
-  for (const id of ["hideDone", "openAll", "q"]) document.getElementById(id).addEventListener("input", () => { if (last) render(JSON.parse(last)); });
+  for (const id of ["hideDone", "openAll", "q"]) document.getElementById(id).addEventListener("input", () => { if (urlBoxes[id]) keepInUrl(id); if (last) render(JSON.parse(last)); });
   poll(); setInterval(poll, 2000);
 </script>
 """
