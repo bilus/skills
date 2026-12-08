@@ -34,6 +34,5 @@ itself is then a small commit.
 
 ## Requirements
 
-Codex as an MCP server for the prose review, and a `REQUIREMENTS.yaml`
-managed by `phb`. The skill uses each when present and works without
-either.
+A sub-agent tool for the reviews, and a `REQUIREMENTS.yaml` managed by
+`phb`. The skill uses each when present and works without either.

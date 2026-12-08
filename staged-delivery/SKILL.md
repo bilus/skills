@@ -173,8 +173,8 @@ Rules for the steps under each stage:
   commit message, so it must stand on its own.
 - Each step has an estimated line count. Over 100, split it now.
 
-Before showing the plan, send its prose through Codex (section 9). Then show
-the plan to the user and stop. This is the only approval. After it, do not
+Before showing the plan, send its prose through the prose review (section
+9). Then show the plan to the user and stop. This is the only approval. After it, do not
 ask for approvals or confirmations; the plan is the contract.
 
 ## 5. Stages
@@ -273,9 +273,9 @@ external behavior, never internals. Go past 15 words only for what the
 caller needs and would not guess: an edge case, an unusual way to call it,
 an unexpected result. Do not restate the signature.
 
-## 9. Prose through Codex
+## 9. Prose review by a sub-agent
 
-All prose goes through Codex before the user sees it: the plan, stage
+All prose goes through a sub-agent before the user sees it: the plan, stage
 descriptions, step summaries, docstrings, the review fixes stage, the
 follow-ups and the final report. Batch it so it is not a round trip per
 commit:
@@ -285,12 +285,13 @@ commit:
   pass;
 - at the end, for anything written after the last review point.
 
-The call shape and the prompt are in `references/codex.md`. Codex is asked
-to check that the text reads as if a human developer wrote it and that it
-contains no factual errors against the code. Apply what it finds. Send the
-text again only when a factual error was corrected, since the correction is
-new prose. Two passes at most per batch. If the Codex MCP server is not
-available, say so once, mark the plan "Codex pass: not run" and continue.
+The call rules and the prompt are in `references/prose-review.md`. The
+sub-agent is asked to check that the text reads as if a human developer
+wrote it and that it contains no factual errors against the code. Apply what
+it finds. Send the text again only when a factual error was corrected, since
+the correction is new prose. Two passes at most per batch. If no sub-agent
+tool is available, say so once, mark the plan "Prose review: not run" and
+continue.
 
 ## 10. When the plan is wrong
 
@@ -328,6 +329,6 @@ of follow-ups. No narrative of what was done; the commits are the narrative.
   `REQUIREMENTS.yaml` shape.
 - `references/plan-template.md`: the plan document.
 - `references/review-brief.md`: the sub-agent brief for a review point.
-- `references/codex.md`: the Codex MCP call and prompt for prose review.
+- `references/prose-review.md`: the sub-agent call and prompt for prose review.
 - `scripts/step-size.sh`: counts changed lines for the step about to be
   committed, or for a stage's range of commits.

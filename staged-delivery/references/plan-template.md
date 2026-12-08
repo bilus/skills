@@ -8,7 +8,7 @@ Copy this into `docs/plans/<date>-<slug>.md`. Keep every section; write
 # <Title: the change in one line>
 
 Requirement source: REQUIREMENTS.yaml "<title>" (#NNNN) | user message | drafted
-Codex pass: done <date> | not run
+Prose review: done <date> | not run
 
 ## Requirement
 

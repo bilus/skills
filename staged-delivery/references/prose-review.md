@@ -1,39 +1,33 @@
-# Prose review through Codex
+# Prose review by a sub-agent
 
-Every piece of prose the user will read goes to Codex before the user sees
-it. Codex reviews; this skill applies the result. Codex never edits files.
+Every piece of prose the user will read goes to a sub-agent before the user
+sees it. The sub-agent reviews; this skill applies the result. The sub-agent
+never edits files.
 
 ## The call
 
-Use the Codex MCP server (the `codex` tool). If the tool is not among the
-loaded tools, load it with ToolSearch first. If the server is not
-connected, tell the user once, mark the plan "Codex pass: not run" and
-continue.
-
-```
-codex (MCP)(
-  prompt: <the prompt below, with the text and context inlined>,
-  sandbox: "read-only",
-  approval-policy: "never",
-  cwd: "<absolute path to the repository>"
-)
-```
+Start a sub-agent with the prompt below, with the text and context inlined.
+If no sub-agent tool is available, tell the user once, mark the plan
+"Prose review: not run" and continue.
 
 Rules that do not change:
 
-- `cwd` is the repository, never the plan folder or a temp directory, so
-  Codex can read the code the prose talks about.
-- `sandbox` is `read-only`.
-- `approval-policy` is `never`, or the call blocks on a prompt nobody sees.
+- The sub-agent works in the repository, never in the plan folder or a temp
+  directory, so it can read the code the prose talks about.
+- The sub-agent only reads. Say so in the prompt, and use a read-only agent
+  type or sandbox where the tool offers one.
+- The sub-agent must not stop to ask for approval, because nobody sees the
+  question.
 - The prompt is self-contained. Inline the text under review and the
-  context. Codex does not read files outside `cwd`, and a path is not
+  context. The sub-agent has none of this conversation, and a path is not
   context.
 
 ## The prompt
 
 ```
-Review the text below as an editor, not as an author. Do not rewrite it;
-list what to change, with the exact sentence and the replacement.
+Review the text below as an editor, not as an author. Do not rewrite it
+and do not edit any file; list what to change, with the exact sentence and
+the replacement.
 
 Context: <what the text is: a plan for <change> in this repository, the
 docstrings added in stages <n>-<m>, the commit messages of stages <n>-<m>.
