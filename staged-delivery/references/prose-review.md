@@ -1,8 +1,8 @@
 # Prose review by a sub-agent
 
-Every piece of prose the user will read goes to a sub-agent before the user
-sees it. The sub-agent reviews; this skill applies the result. The sub-agent
-never edits files.
+At the end of the plan, after the last stage and its review fixes, all the
+prose the work produced goes to one sub-agent. The sub-agent reviews; this
+skill applies the result. The sub-agent never edits files.
 
 ## The call
 
@@ -29,15 +29,17 @@ Review the text below as an editor, not as an author. Do not rewrite it
 and do not edit any file; list what to change, with the exact sentence and
 the replacement.
 
-Context: <what the text is: a plan for <change> in this repository, the
-docstrings added in stages <n>-<m>, the commit messages of stages <n>-<m>.
+Context: <what the text is: the plan for <change> in this repository, the
+docstrings added in stages <n>-<m>, the follow-ups and the final report.
 Name the files and functions the text refers to so you can check it
 against the code.>
 
 Check two things.
 
-1. Does it read as if a human developer on this project wrote it? Flag
-   anything that does not: filler and preambles, hedging, words no
+1. Does it read as if a human developer on this project wrote it? If the
+   style-clarity-and-grace skill is available, load it and use its revision
+   checklist. Flag anything that does not read that way: filler and
+   preambles, hedging, words no
    developer would use for the thing, marketing or blog register,
    metaphors and personification in technical sentences, lists where a
    sentence would do, sentences that restate the previous one, praise of
@@ -68,7 +70,9 @@ Text under review:
   the same context. The correction is new prose. Stop after the second pass
   whatever it says; list anything still open in the plan under
   "Changes to the plan".
-- Batches: the plan and all step summaries before the plan is shown; the
-  docstrings and plan text written since the last pass at each review
-  point; whatever is left at the end. Do not send a commit message on its
-  own.
+- One batch: the plan with its stage descriptions and step summaries, the
+  docstrings of every stage, the follow-ups and the draft of the final
+  report.
+- Put docstring corrections into one new commit. Do not amend earlier
+  commits, and do not rewrite commit messages that are already committed.
+- Set "Prose review: done <date>" in the plan header.

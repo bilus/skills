@@ -173,8 +173,7 @@ Rules for the steps under each stage:
   commit message, so it must stand on its own.
 - Each step has an estimated line count. Over 100, split it now.
 
-Before showing the plan, send its prose through the prose review (section
-9). Then show the plan to the user and stop. This is the only approval. After it, do not
+Show the plan to the user and stop. This is the only approval. After it, do not
 ask for approvals or confirmations; the plan is the contract.
 
 ## 5. Stages
@@ -275,23 +274,21 @@ an unexpected result. Do not restate the signature.
 
 ## 9. Prose review by a sub-agent
 
-All prose goes through a sub-agent before the user sees it: the plan, stage
-descriptions, step summaries, docstrings, the review fixes stage, the
-follow-ups and the final report. Batch it so it is not a round trip per
-commit:
-
-- at plan time, before presenting the plan;
-- at each review point, for docstrings and plan text written since the last
-  pass;
-- at the end, for anything written after the last review point.
+The prose review runs once, at the end of the plan: after the last stage
+and its review fixes, before the final report. One sub-agent reviews all the
+prose the work produced: the plan, stage descriptions, step summaries,
+docstrings, the follow-ups and the draft of the final report.
 
 The call rules and the prompt are in `references/prose-review.md`. The
 sub-agent is asked to check that the text reads as if a human developer
-wrote it and that it contains no factual errors against the code. Apply what
-it finds. Send the text again only when a factual error was corrected, since
-the correction is new prose. Two passes at most per batch. If no sub-agent
-tool is available, say so once, mark the plan "Prose review: not run" and
-continue.
+wrote it and that it contains no factual errors against the code. When the
+`style-clarity-and-grace` skill is installed, the sub-agent loads it and
+uses its revision checklist for the first check. Apply what the sub-agent
+finds. Corrections to docstrings go into one new commit; do not amend
+earlier commits. Send the text again only when a factual error was
+corrected, since the correction is new prose. Two passes at most. If no
+sub-agent tool is available, say so once, mark the plan "Prose review: not
+run" and continue.
 
 ## 10. When the plan is wrong
 
